@@ -1,0 +1,15 @@
+{
+  "domain": "xyops",
+  "name": "xyOps",
+  "categories": ["computers_network.monitoring"],
+  "codeowners": ["@swetoast"],
+  "config_flow": true,
+  "connectivity": ["network"],
+  "dependencies": [],
+  "documentation": "https://github.com/swetoast/ha-xyops",
+  "integration_type": "service",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/swetoast/ha-xyops/issues",
+  "requirements": [],
+  "version": "1.0.0"
+}

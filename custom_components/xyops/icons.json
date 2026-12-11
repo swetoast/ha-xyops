@@ -1,0 +1,75 @@
+{
+  "entity": {
+    "binary_sensor": {
+      "scheduler": {
+        "default": "mdi:calendar-clock"
+      },
+      "last_job_failed": {
+        "default": "mdi:alert-circle-outline"
+      },
+      "server_connected": {
+        "default": "mdi:server-network",
+        "state": {
+          "off": "mdi:server-network-off"
+        }
+      }
+    },
+    "button": {
+      "run_event": {
+        "default": "mdi:play"
+      }
+    },
+    "sensor": {
+      "active_jobs": {
+        "default": "mdi:play-box-multiple"
+      },
+      "recent_jobs": {
+        "default": "mdi:format-list-bulleted"
+      },
+      "last_job": {
+        "default": "mdi:history"
+      },
+      "failing_events": {
+        "default": "mdi:calendar-alert"
+      },
+      "event": {
+        "default": "mdi:calendar-check",
+        "state": {
+          "failed": "mdi:calendar-alert",
+          "running": "mdi:calendar-sync",
+          "never_run": "mdi:calendar-blank"
+        }
+      }
+    },
+    "switch": {
+      "scheduler": {
+        "default": "mdi:calendar-clock"
+      },
+      "event_enabled": {
+        "default": "mdi:calendar-check",
+        "state": {
+          "off": "mdi:calendar-remove"
+        }
+      }
+    }
+  },
+  "services": {
+    "run_event": {
+      "service": "mdi:play"
+    },
+    "abort_job": {
+      "service": "mdi:stop"
+    }
+  },
+  "triggers": {
+    "job_finished": {
+      "trigger": "mdi:flag-checkered"
+    },
+    "job_succeeded": {
+      "trigger": "mdi:check-circle-outline"
+    },
+    "job_failed": {
+      "trigger": "mdi:alert-circle-outline"
+    }
+  }
+}

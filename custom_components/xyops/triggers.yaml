@@ -1,0 +1,20 @@
+.fields: &fields
+  config_entry_id:
+    selector:
+      config_entry:
+        integration: xyops
+  entity_id:
+    selector:
+      entity:
+        filter:
+          - integration: xyops
+            domain: sensor
+            device_class: enum
+        multiple: true
+
+job_finished:
+  fields: *fields
+job_succeeded:
+  fields: *fields
+job_failed:
+  fields: *fields

@@ -1,0 +1,24 @@
+run_event:
+  fields:
+    config_entry_id:
+      required: true
+      selector:
+        config_entry:
+          integration: xyops
+    event:
+      required: true
+      example: "Renew Certificate"
+      selector:
+        text:
+abort_job:
+  fields:
+    config_entry_id:
+      required: true
+      selector:
+        config_entry:
+          integration: xyops
+    job_id:
+      required: true
+      example: "jmxiqco4b4jf17p2"
+      selector:
+        text:

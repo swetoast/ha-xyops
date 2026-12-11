@@ -1,0 +1,211 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to xyOps",
+        "description": "Create an API key in xyOps under **API Keys**. Reading needs no extra privileges. To use the run buttons and actions, give it **Run Jobs** and **Abort Jobs**; for the event switches, **Edit Events**. To pause the scheduler, **Update State**.",
+        "data": {
+          "host": "Host",
+          "port": "Port",
+          "api_key": "API key",
+          "use_ssl": "Use HTTPS"
+        },
+        "data_description": {
+          "host": "IP address or host name of the xyOps conductor.",
+          "port": "Port of the xyOps web interface. The default is 5522.",
+          "api_key": "The key from API Keys in xyOps.",
+          "use_ssl": "Turn on when xyOps is served over HTTPS."
+        }
+      },
+      "reauth_confirm": {
+        "title": "New xyOps API key",
+        "description": "xyOps at {host} rejected the API key. Enter a valid key.",
+        "data": {
+          "api_key": "API key"
+        },
+        "data_description": {
+          "api_key": "The key from API Keys in xyOps."
+        }
+      },
+      "reconfigure": {
+        "title": "Change the xyOps connection",
+        "description": "Entities and their history are kept.",
+        "data": {
+          "host": "Host",
+          "port": "Port",
+          "api_key": "API key",
+          "use_ssl": "Use HTTPS"
+        },
+        "data_description": {
+          "host": "IP address or host name of the xyOps conductor.",
+          "port": "Port of the xyOps web interface. The default is 5522.",
+          "api_key": "The key from API Keys in xyOps.",
+          "use_ssl": "Turn on when xyOps is served over HTTPS."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not reach xyOps at this address.",
+      "invalid_auth": "xyOps rejected the API key.",
+      "unknown": "xyOps answered with an unexpected error."
+    },
+    "abort": {
+      "already_configured": "This xyOps server is already set up."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "xyOps options",
+        "data": {
+          "poll_interval": "Update interval",
+          "recent_jobs_count": "Jobs listed in Recent jobs"
+        },
+        "data_description": {
+          "poll_interval": "How often Home Assistant asks xyOps for news.",
+          "recent_jobs_count": "How many finished jobs the Recent jobs sensor lists in its attributes."
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "scheduler": {
+        "name": "Scheduler"
+      },
+      "last_job_failed": {
+        "name": "Last job failed"
+      },
+      "server_connected": {
+        "name": "{server} connected"
+      }
+    },
+    "button": {
+      "run_event": {
+        "name": "{event} run now"
+      }
+    },
+    "sensor": {
+      "active_jobs": {
+        "name": "Active jobs"
+      },
+      "recent_jobs": {
+        "name": "Recent jobs"
+      },
+      "last_job": {
+        "name": "Last job"
+      },
+      "failing_events": {
+        "name": "Failing events"
+      },
+      "event": {
+        "name": "{event}",
+        "state": {
+          "ok": "OK",
+          "failed": "Failed",
+          "running": "Running",
+          "never_run": "Never run"
+        }
+      }
+    },
+    "switch": {
+      "scheduler": {
+        "name": "Scheduler enabled"
+      },
+      "event_enabled": {
+        "name": "{event} enabled"
+      }
+    }
+  },
+  "exceptions": {
+    "invalid_auth": {
+      "message": "xyOps rejected the API key."
+    },
+    "unreachable": {
+      "message": "Could not reach xyOps: {error}"
+    },
+    "update_failed": {
+      "message": "xyOps answered with an error: {error}"
+    },
+    "call_failed": {
+      "message": "xyOps refused the request: {error}. Check the API key's privileges in xyOps."
+    },
+    "unknown_event": {
+      "message": "There is no xyOps event with the title or ID \"{event}\"."
+    }
+  },
+  "services": {
+    "run_event": {
+      "name": "Run event",
+      "description": "Starts a job for an event now, like Run in xyOps.",
+      "fields": {
+        "config_entry_id": {
+          "name": "xyOps server",
+          "description": "The xyOps server that has the event."
+        },
+        "event": {
+          "name": "Event",
+          "description": "Title or ID of the event."
+        }
+      }
+    },
+    "abort_job": {
+      "name": "Abort job",
+      "description": "Stops a running job.",
+      "fields": {
+        "config_entry_id": {
+          "name": "xyOps server",
+          "description": "The xyOps server that runs the job."
+        },
+        "job_id": {
+          "name": "Job ID",
+          "description": "ID of the running job, as listed by the Active jobs sensor."
+        }
+      }
+    }
+  },
+  "triggers": {
+    "job_finished": {
+      "name": "Job finished",
+      "description": "Triggers when one or more xyOps events finish a run, whatever the result.",
+      "fields": {
+        "config_entry_id": {
+          "name": "xyOps server",
+          "description": "Only jobs on this server. Leave empty for all."
+        },
+        "entity_id": {
+          "name": "Events",
+          "description": "Only these events, picked by their status sensor. Leave empty for all."
+        }
+      }
+    },
+    "job_succeeded": {
+      "name": "Job succeeded",
+      "description": "Triggers when one or more xyOps events finish a run successfully.",
+      "fields": {
+        "config_entry_id": {
+          "name": "xyOps server",
+          "description": "Only jobs on this server. Leave empty for all."
+        },
+        "entity_id": {
+          "name": "Events",
+          "description": "Only these events, picked by their status sensor. Leave empty for all."
+        }
+      }
+    },
+    "job_failed": {
+      "name": "Job failed",
+      "description": "Triggers when one or more xyOps events fail a run.",
+      "fields": {
+        "config_entry_id": {
+          "name": "xyOps server",
+          "description": "Only jobs on this server. Leave empty for all."
+        },
+        "entity_id": {
+          "name": "Events",
+          "description": "Only these events, picked by their status sensor. Leave empty for all."
+        }
+      }
+    }
+  }
+}
